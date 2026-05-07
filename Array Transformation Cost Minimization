@@ -1,0 +1,31 @@
+n = int(input())
+arr = list(map(int, input().split()))
+k = int(input())
+
+if k == 0:
+    if len(set(arr)) == 1:
+        print(0)
+    else:
+        print(-1)
+else:
+    min_operations = float('inf')
+    possible = False
+
+    for target in arr:
+        operations = 0
+        valid = True
+
+        for num in arr:
+            diff = abs(num - target)
+
+            if diff % k != 0:
+                valid = False
+                break
+
+            operations += diff // k
+
+        if valid:
+            possible = True
+            min_operations = min(min_operations, operations)
+
+    print(min_operations if possible else -1)
